@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Template MPI</title>
+<link rel="icon" type="image/png" href="./asset/img/logo.png">
+<link rel="stylesheet" href="./style.css">
+
+
+
+</head>
+<body>
+<div id="viewport">
+  <div id="asset-loader" class="asset-loader" role="status" aria-live="polite" aria-label="Memuat aset permainan">
+    <video id="asset-loader-video" class="asset-loader-video" autoplay muted loop playsinline preload="auto" poster="./asset/img/bg_judul.jpg">
+      <source src="./asset/img/videoawal.mp4" type="video/mp4">
+    </video>
+    <div class="asset-loader-shade"></div>
+    <div class="asset-loader-brand"><img src="./asset/img/logo.png" alt=""><span>Kue Mania</span></div>
+    <div class="asset-loader-progress-wrap">
+      <div class="asset-loader-label"><strong id="asset-loader-status">Menyiapkan permainan…</strong><span id="asset-loader-percent">0%</span></div>
+      <div id="asset-loader-track" class="asset-loader-track" role="progressbar" aria-label="Progres pemuatan aset" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="asset-loader-fill"></i></div>
+      <small id="asset-loader-detail">Memuat gambar, latar, dan media permainan</small>
+    </div>
+  </div>
+  <div id="stage">
+    
+    <div id="efek-salah"></div>
+    <section id="scr-judul" class="screen active">
+      <div class="bg"><img id="cfg-bgjudul" src="./asset/img/bg_judul.jpg" alt="" data-mpi-error="imgErr"></div>
+      <div class="judul-center">
+        <img id="cfg-logo" src="./asset/img/logo.png" class="km-title-logo" alt="Logo Kue Mania" data-mpi-error="imgErr">
+        <p class="judul-sub" id="cfg-subjudul">Gim Edukasi Sistem Pertidaksamaan Linear Dua Variabel</p>
+        <button class="btn btn-kuning mulai-btn" data-sfx data-mpi-click="mulaiTanpaIdentitas">▶ MULAI</button>
+      </div>
+      <button type="button" class="km-fullscreen-button" data-mpi-click="toggleFullscreen" aria-label="Masuk ke layar penuh" title="Layar penuh"><svg class="km-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M3 3l7 7M16 3h5v5m0-5-7 7M8 21H3v-5m0 5 7-7m6 7h5v-5m0 5-7-7"/></svg></button>
+    </section>
+    <section id="scr-menu" class="screen km-menu-screen">
+      <div class="bg km-menu-bg"></div>
+      <header class="km-menu-topbar">
+        <div class="km-menu-brand"><img class="km-menu-logo" src="./asset/img/logo.png" alt="Logo Kue Mania"></div>
+        <div class="km-menu-top-actions"><button type="button" id="km-replay-tutorial" class="km-tutorial-replay-button" onclick="kmReplayTutorial()" title="Ulangi tutorial bermain" aria-label="Ulangi tutorial bermain" hidden>ⓘ <span>Tutorial</span></button><button class="km-home-button" data-sfx data-mpi-click="goJudul" title="Beranda" aria-label="Kembali ke halaman awal"><svg class="km-home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></button></div>
+      </header>
+      <div class="km-menu-layout">
+        <main class="km-journey-panel">
+          <nav class="km-menu-scroll" aria-label="Menu kegiatan">
+            <div class="km-journey-rail" aria-hidden="true"></div>
+            <button type="button" class="km-journey-item" data-menu-index="0" data-sfx data-activity="startBelajar" aria-label="Pilih Belajar"><span class="km-journey-dot">1</span><span class="km-journey-card"><span class="km-journey-icon">📖</span><span class="km-journey-copy"><strong>Belajar</strong></span><span class="km-journey-arrow">›</span></span></button>
+            <button type="button" class="km-journey-item" data-menu-index="1" data-sfx data-activity="kmOpenLevelSelect" aria-label="Pilih Bermain"><span class="km-journey-dot">2</span><span class="km-journey-card"><span class="km-journey-icon">🍰</span><span class="km-journey-copy"><strong>Bermain</strong></span><span class="km-journey-arrow">›</span></span></button>
+            <button type="button" class="km-journey-item" data-menu-index="2" data-sfx data-activity="startBerlatih" aria-label="Pilih Evaluasi"><span class="km-journey-dot">3</span><span class="km-journey-card"><span class="km-journey-icon">✏️</span><span class="km-journey-copy"><strong>Evaluasi</strong></span><span class="km-journey-arrow">›</span></span></button>
+            <button type="button" class="km-journey-item" data-menu-index="3" data-sfx data-activity="startProgressBelajar" aria-label="Pilih Progress Belajar"><span class="km-journey-dot km-journey-dot-progress">↗</span><span class="km-journey-card"><span class="km-journey-icon">📊</span><span class="km-journey-copy"><strong>Progress Belajar</strong></span><span class="km-journey-arrow">›</span></span></button>
+            <button type="button" class="km-journey-item" data-menu-index="4" data-sfx data-activity="startPengaturan" aria-label="Pilih Pengaturan"><span class="km-journey-dot km-journey-dot-settings">⚙</span><span class="km-journey-card"><span class="km-journey-icon">🎛️</span><span class="km-journey-copy"><strong>Pengaturan</strong></span><span class="km-journey-arrow">›</span></span></button>
+            <button type="button" class="km-journey-item" data-menu-index="5" data-sfx data-activity="startTentang" aria-label="Pilih Tentang"><span class="km-journey-dot km-journey-dot-about">i</span><span class="km-journey-card"><span class="km-journey-icon">🧾</span><span class="km-journey-copy"><strong>Tentang</strong></span><span class="km-journey-arrow">›</span></span></button>
+          </nav>
+          <div class="km-menu-controls"><button type="button" id="km-open-selected" class="km-open-selected" data-sfx>Buka Belajar <span>›</span></button></div>
+        </main>
+      </div>
+      <button type="button" class="km-fullscreen-button" data-mpi-click="toggleFullscreen" aria-label="Masuk ke layar penuh" title="Layar penuh"><svg class="km-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M3 3l7 7M16 3h5v5m0-5-7 7M8 21H3v-5m0 5 7-7m6 7h5v-5m0 5-7-7"/></svg></button>
+    </section>
+    <section id="scr-level" class="screen km-level-screen">
+      <div class="bg km-level-bg"></div>
+      <header class="km-level-topbar"><button type="button" class="km-level-back" data-mpi-click="goMenu">← Menu</button><div><strong>Pilih Level Bermain</strong><small>Pilih tantangan yang ingin kamu coba</small></div><span class="km-level-spacer"></span></header>
+      <main class="km-level-main"><div class="km-level-intro"><h1>Mulai dari level yang sesuai</h1></div><div class="km-level-cards">
+        <button type="button" class="km-level-card km-level-one" data-level-card="level1" onclick="kmChooseLevel('level1')"><span class="km-level-number">1</span><span class="km-level-icon km-level-cakes" aria-label="Onde-onde, klepon, lemper"><img src="./asset/img/ondeonde.png" alt="Onde-onde"><img src="./asset/img/klepon.png" alt="Klepon"><img src="./asset/img/lemper.png" alt="Lemper"></span><span class="km-level-title-row"><strong>Level 1</strong><span class="km-level-completion" hidden></span></span><small class="km-level-lock-note" hidden></small><b class="km-level-action">Pilih Level 1 ›</b></button>
+        <button type="button" class="km-level-card km-level-two" data-level-card="level2" onclick="kmChooseLevel('level2')"><span class="km-level-number">2</span><span class="km-level-icon km-level-cakes" aria-label="Ote-ote, wajik, kue lapis"><img src="./asset/img/oteote.png" alt="Ote-ote"><img src="./asset/img/wajik.png" alt="Wajik"><img src="./asset/img/lapis.png" alt="Kue lapis"></span><span class="km-level-title-row"><strong>Level 2</strong><span class="km-level-completion" hidden></span></span><small class="km-level-lock-note" hidden></small><b class="km-level-action">Pilih Level 2 ›</b></button>
+        <button type="button" class="km-level-card km-level-three" data-level-card="level3" onclick="kmChooseLevel('level3')"><span class="km-level-number">3</span><span class="km-level-icon km-level-cakes" aria-label="Pastel, getuk, dadar gulung"><img src="./asset/img/pastel.png" alt="Pastel"><img src="./asset/img/getuk.png" alt="Getuk"><img src="./asset/img/dadargulung.png" alt="Dadar gulung"></span><span class="km-level-title-row"><strong>Level 3</strong><span class="km-level-completion" hidden></span></span><small class="km-level-lock-note" hidden></small><b class="km-level-action">Pilih Level 3 ›</b></button>
+      </div></main>
+    </section>
+    <section id="scr-belajar" class="screen">
+      <div class="bg"></div>
+      <div class="topbar">
+        <div class="judul-bar">Belajar<small id="belajar-sub">Materi</small></div>
+        <div class="spacer"></div>
+        <div class="progress-wrap"><span class="progress-label" id="belajar-plabel">1/4</span><div class="progress-track"><div class="progress-fill" id="belajar-pfill"></div></div></div>
+        <button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button>
+      </div>
+      <div class="content" id="belajar-content"></div>
+      <div class="navbar">
+        <button class="nav-btn nav-back" id="belajar-prev" data-sfx data-mpi-click="belajarPrev">◀ Sebelumnya</button>
+        <button class="nav-btn nav-next" id="belajar-next" data-sfx data-mpi-click="belajarNext">Selanjutnya ▶</button>
+      </div>
+    </section>
+    <section id="scr-bermain" class="screen">
+      <div class="bg km-css-generated-018"></div>
+      <div class="play-head km-head"><div><b>🍡 Kue Mania</b><small>Layani pembeli dengan model dan grafik SPtLDV</small></div><div class="play-head-right"><span id="bermain-sub" class="km-status-pill">Pesanan 0/5</span><span class="km-cash-pill">💵 Uang <b id="km-cash">Rp0</b></span><span class="km-viral-pill">📣 Viral <b id="km-viral">0</b></span><button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button></div></div>
+      <div class="content km-content" id="bermain-content"></div>
+    </section>
+    <section id="scr-berlatih" class="screen">
+      <div class="bg"></div>
+      <div class="topbar">
+        <div class="judul-bar">Berlatih<small id="berlatih-sub">Uji Pemahaman</small></div>
+        <div id="berlatih-timer" class="berlatih-timer" role="timer" aria-live="off">45:00</div>
+        <div class="spacer"></div>
+        <div class="progress-wrap"><span class="progress-label" id="berlatih-plabel">1/15</span><div class="progress-track km-css-generated-017"><div class="progress-fill" id="berlatih-pfill"></div></div></div>
+        <button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button>
+      </div>
+      <div class="content" id="berlatih-content"></div>
+      <div class="navbar">
+        <button class="nav-btn nav-back" data-sfx data-mpi-click="berlatihPrev">◀ Sebelumnya</button>
+        <button class="nav-btn nav-next" id="berlatih-next" data-sfx data-mpi-click="berlatihNext" disabled>Selanjutnya ▶</button>
+      </div>
+    </section>
+    <section id="scr-refleksi" class="screen">
+      <div class="bg"></div>
+      <div class="topbar">
+        <div class="judul-bar">Refleksi Belajar<small>Catat pemahaman dan langkah belajarmu</small></div>
+        <div class="spacer"></div>
+        <button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button>
+      </div>
+      <div class="content km-reflection-page-content" id="reflection-content"></div>
+    </section>
+    <section id="scr-progress" class="screen">
+      <div class="bg"></div>
+      <div class="topbar">
+        <div class="judul-bar">Progress Belajar<small>Ringkasan hasil, emblem, dan refleksi</small></div>
+        <div class="spacer"></div>
+        <button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button>
+      </div>
+      <div class="content km-progress-content" id="km-progress-content"></div>
+    </section>
+    <section id="scr-pengaturan" class="screen">
+      <div class="bg"></div>
+      <div class="topbar">
+        <div class="judul-bar">Pengaturan<small>Musik dan volume</small></div>
+        <div class="spacer"></div>
+        <button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button>
+      </div>
+      <div class="content km-settings-content" id="evaluasi-content">
+        </div>
+    </section>
+    <section id="scr-tentang" class="screen">
+      <div class="bg"></div>
+      <div class="topbar">
+        <div class="judul-bar">Tentang<small>Media Kue Mania</small></div>
+        <div class="spacer"></div>
+        <button class="icon-btn" data-sfx data-mpi-click="goMenu" title="Menu">☰</button>
+      </div>
+      <div class="content km-about-content">
+        <header class="km-about-intro"><span class="km-eyebrow">DI BALIK MEDIA</span><h2>Kue Mania</h2></header>
+        <div class="km-about-grid">
+          <section class="km-about-card km-about-cp"><span class="km-about-icon">◎</span><div><h3>Capaian Pembelajaran</h3><p><b>Fase E/Kelas X</b><br><b>Domain: Aljabar dan Fungsi</b></p><p>Menyelesaikan masalah yang berkaitan dengan sistem pertidaksamaan linear dua variabel.</p></div></section>
+          <section class="km-about-card km-about-objectives"><span class="km-about-icon">✦</span><div><h3>Tujuan Pembelajaran</h3><p>Setelah menggunakan media ini, murid mampu:</p><ol><li>Mengubah informasi dari soal kontekstual menjadi model sistem pertidaksamaan linear dua variabel (SPtLDV).</li><li>Menentukan titik potong garis batas dan menggambarkannya pada bidang Kartesius.</li><li>Menentukan daerah himpunan penyelesaian (DHP) dengan menguji titik dan mencari irisan daerah yang memenuhi.</li><li>Memilih kombinasi bilangan yang menjadi solusi SPtLDV yang memenuhi batasan dan menjelaskan alasannya.</li></ol></div></section>
+          <section class="km-about-card km-about-materials"><span class="km-about-icon">▤</span><div><h3>Sumber Materi</h3><p>Susanto, dkk. (2023). <i>Matematika untuk SMA/MA/SMK/MAK Kelas X (Edisi Revisi).</i> Jakarta: Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</p></div></section>
+          <section class="km-about-card km-about-sources"><span class="km-about-icon">♫</span><div><h3>Sumber Aset</h3><ol>
+            <li>GFX Sounds. (2024, 5 Desember). <i>City market &amp; crowd walla ambience</i> [Efek suara]. Uppbeat. https://uppbeat.io/sfx/city-market-crowd-walla-ambience/162574/41933<br><small>Lisensi Uppbeat; penggunaan mengikuti ketentuan dan paket lisensi yang berlaku.</small></li>
+            <li>Kenney. (2026). <i>RPG Audio</i> [Aset audio]. Lisensi Creative Commons CC0. https://kenney.nl/assets/rpg-audio</li>
+            <li>Kenney. (2026). <i>UI Audio</i> [Aset audio]. Lisensi Creative Commons CC0. https://kenney.nl/assets/ui-audio</li>
+            <li>Pixabay. (2026). <i>Ding</i> [Efek suara]. Lisensi Konten Pixabay. https://pixabay.com/sound-effects/film-special-effects-ding-101492/</li>
+            <li>Pixabay. (2026). <i>Mouse Click Sound</i> [Efek suara]. Lisensi Konten Pixabay. https://pixabay.com/sound-effects/film-special-effects-mouse-click-290204/</li>
+            <li>Pixabay. (2026). <i>Swoosh</i> [Efek suara]. Lisensi Konten Pixabay. https://pixabay.com/sound-effects/film-special-effects-fast-swoosh-383967/</li>
+            <li>Pixabay. (2026). <i>Trumpet Fanfare</i> [Efek suara]. Lisensi Konten Pixabay. https://pixabay.com/sound-effects/film-special-effects-success-fanfare-trumpets-6185/</li>
+            <li>Pixabay. (2026). <i>Wrong Answer</i> [Efek suara]. Lisensi Konten Pixabay. https://pixabay.com/sound-effects/film-special-effects-wrong-answer-126515/</li>
+          </ol></div></section>
+          <section class="km-about-card km-about-ai"><span class="km-about-icon">✦</span><div><h3>Sumber Aset Hasil AI</h3><ul><li><b>Gemini:</b> Logo Kue Mania; ilustrasi halaman awal, halaman pilih menu, latar belakang saat bermain, meja pesanan, kue, dan pembeli.</li><li><b>Gemini:</b> Musik latar <i>Market_Stall_Sunrise.mp3</i> dan <i>Bamboo_Stall_Sunrise.mp3</i>.</li><li><b>Canva AI:</b> Ilustrasi pada bagian materi.</li></ul></div></section>
+          <section class="km-about-card km-about-maker"><img src="./asset/img/profil.png" alt="Profil pembuat media" data-mpi-error="imgErr"><div><h3>Pembuat media</h3><strong id="km-about-name">Nama pembuat</strong><p id="km-about-school">Profil sementara · informasi dapat diperbarui</p><small>Pengembang media pembelajaran interaktif</small></div></section>
+        </div>
+      </div>
+    </section>
+    <!-- FORM IDENTITAS DINONAKTIFKAN. Untuk mengaktifkan lagi, pindahkan markup ini keluar dari komentar
+         dan ubah tombol MULAI di atas agar memanggil openModal('modal-login').
+    <div class="modal-bg" id="modal-login">
+      <div class="modal km-css-generated-016">
+        <button class="tutup" data-sfx data-mpi-click="closeModal" data-mpi-arg="modal-login">✕</button>
+        <h3>Selamat Datang!</h3>
+        <p class="km-css-generated-015">Silakan isi identitasmu sebelum mulai belajar.</p>
+        <input type="text" id="in-nama" class="input-form" placeholder="Nama Lengkap" required>
+        <input type="text" id="in-sekolah" class="input-form" placeholder="Asal Sekolah">
+        <div id="login-pesan" class="km-css-generated-014">⚠️ Nama belum diisi!</div>
+        <button class="btn btn-kuning km-css-generated-013" data-sfx data-mpi-click="simpanIdentitas">Mulai Belajar</button>
+      </div>
+    </div>
+    -->
+    <div class="modal-bg" id="modal-info">
+      <div class="modal">
+        <button class="tutup" data-sfx data-mpi-click="closeModal" data-mpi-arg="modal-info">✕</button>
+        <h3>Informasi Materi</h3>
+        <table class="info-tabel">
+          <tr><td>Mata Pelajaran</td><td id="cfg-mapel">Mata Pelajaran</td></tr>
+          <tr><td>Fase/ Kelas</td><td id="cfg-mapel">Fase/ Kelas</td></tr>
+          <tr><td>Unit</td><td id="cfg-unit">Unit</td></tr>
+          <tr><td>Sub Unit</td><td id="cfg-subunit">Sub Unit</td></tr>
+          <tr><td>Tujuan Pembelajaran</td><td id="cfg-tp">Tujuan Pembelajaran (TP)</td></tr>
+        </table>
+      </div>
+    </div>
+    
+    <div class="modal-bg" id="modal-dev">
+      <div class="modal km-css-generated-012">
+        <button class="tutup" data-sfx data-mpi-click="closeModal" data-mpi-arg="modal-dev">✕</button>
+        <h3 class="km-css-generated-011">Profil Pengembang</h3>
+        <div class="km-css-generated-010">
+          <div class="km-css-generated-009">
+            <div class="km-css-generated-008">
+              <img id="cfg-foto" src="./asset/img/profil.png" alt="Foto Pengembang" data-mpi-error="imgErr" class="km-css-generated-007">
+              <div title="Terverifikasi" class="km-css-generated-006">✓</div>
+            </div>
+            <div id="cfg-nama2" class="km-css-generated-005">Nama Pengembang</div>
+          </div>
+          <div class="km-css-generated-004">
+            <table class="info-tabel km-css-generated-003">
+              <tr><td class="km-css-generated-002">Nama</td><td id="cfg-nama" class="km-css-generated-001">Nama Pengembang</td></tr>
+              <tr><td>Instansi</td><td id="cfg-instansi">Nama Instansi / Sekolah</td></tr>
+              <tr><td>Jenis</td><td id="cfg-jenis">Media Pembelajaran Interaktif (MPI)</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="orientation-lock" class="orientation-lock" role="alertdialog" aria-modal="true" aria-labelledby="orientation-lock-title" aria-describedby="orientation-lock-message" aria-hidden="true">
+    <div class="orientation-lock-card">
+      <svg class="orientation-lock-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="20" width="25" height="40" rx="4"/><path d="M16 26h13M20 54h5M40 10h14v25H40zM36 17h4M50 29l4 6"/><path d="M39 47a17 17 0 0 0 20-15M56 31l3 1 1-4"/></svg>
+      <h1 id="orientation-lock-title">Gunakan Mode Landscape</h1>
+      <p id="orientation-lock-message">Putar perangkat ke posisi mendatar untuk mulai menggunakan Kue Mania.</p>
+    </div>
+  </div>
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
